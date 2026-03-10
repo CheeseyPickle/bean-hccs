@@ -213,9 +213,9 @@ const Weapon: CSQuest = {
     ...buskTasks(
       1,
       $item`prismatic beret`,
-      $item`Jurassic Parka`,
-      $item`tinsel tights`,
-    ), // Filled with Magic (100 % spell dmg)
+      $item`witch's bra`,
+      $item`Great Wolf's beastly trousers`,
+    ), // Cold Throat (100 % spell dmg), Down with Chow (10 fam weight, useful eventually)
     ...buskTasks(
       2,
       $item`prismatic beret`,
