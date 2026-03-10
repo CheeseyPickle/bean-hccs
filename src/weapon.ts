@@ -1,15 +1,3 @@
-import { CSStrategy, Macro } from "./combatMacros";
-import {
-  beachTask,
-  buskTasks,
-  famPool,
-  potionTask,
-  restore,
-  skillTask,
-  songTask,
-} from "./commons";
-import { CSQuest } from "./engine";
-import { getBestFamiliar, uniform } from "./outfit";
 import {
   availableAmount,
   cliExecute,
@@ -28,6 +16,7 @@ import {
   $location,
   $monster,
   $skill,
+  adventureMacro,
   CombatLoversLocket,
   CommunityService,
   ensureEffect,
@@ -37,7 +26,12 @@ import {
   set,
   SongBoom,
 } from "libram";
+
+import { CSStrategy, Macro } from "./combatMacros";
+import { beachTask, buskTasks, famPool, potionTask, restore, skillTask, songTask } from "./commons";
+import { CSQuest } from "./engine";
 import { ensureMp, peridotMacro } from "./lib";
+import { getBestFamiliar, uniform } from "./outfit";
 
 const buffs = $effects`Carol of the Bulls, Rage of the Reindeer, Scowl of the Auk, Tenacity of the Snapper, Disdain of the War Snapper, Bloodbathed, Song of the North`;
 
@@ -82,9 +76,56 @@ const Weapon: CSQuest = {
     beachTask($effect`Lack of Body-Building`),
     famPool(),
     {
+      name: "Heartstone: get M",
+      ready: () =>
+        !have($effect`Feeling Lost`) &&
+        (get("heartstoneLetters") === "" || get("heartstoneLetters").length === 4),
+      completed: () => get("heartstoneLetters") === "M" || have($effect`Medieval Mage Mayhem`),
+      do: () => {
+        peridotMacro(
+          $location`An Unusually Quiet Barroom Brawl`,
+          $monster`gator-human hybrid`,
+          Macro.trySkill($skill`Steal Monster's Heart`)
+            .easyFight()
+            .trySkill($skill`Heartstone: %kill`)
+            .skill($skill`Stuffed Mortar Shell`)
+            .trySkillRepeat($skill`Saucestorm`)
+            .attack()
+            .repeat(),
+        );
+      },
+      outfit: () => ({
+        acc1: $item`Peridot of Peril`,
+        acc2: $item`Heartstone`,
+        familiar: getBestFamiliar(true),
+      }),
+    },
+    {
+      name: "Heartstone: get MA",
+      ready: () => !have($effect`Feeling Lost`) && get("heartstoneLetters") === "M",
+      completed: () => get("heartstoneLetters") === "MA" || have($effect`Medieval Mage Mayhem`),
+      do: () => {
+        if (get("_latteBanishUsed")) {
+          Latte.fill("pumpkin", "cinnamon", "vanilla");
+        }
+
+        adventureMacro(
+          $location`Noob Cave`,
+          Macro.trySkill($skill`Steal Monster's Heart`)
+            .trySkill($skill`Throw Latte on Opponent`)
+            .trySkill($skill`Feel Hatred`),
+        );
+      },
+      outfit: () => ({
+        offhand: $item`latte lovers member's mug`,
+        acc1: $item`Heartstone`,
+        familiar: getBestFamiliar(false),
+      }),
+    },
+    {
       name: "Steal from furious giant cow and Run Away",
-      completed: () =>
-        have($item`corrupted marrow`) || have($effect`Cowrruption`),
+      ready: () => get("heartstoneLetters") === "MA",
+      completed: () => have($item`corrupted marrow`) || have($effect`Cowrruption`),
       do: (): void => {
         CombatLoversLocket.reminisce($monster`furious giant cow`);
         if (handlingChoice()) runChoice(-1);
@@ -94,9 +135,10 @@ const Weapon: CSQuest = {
           changes: {
             back: $item`unwrapped knock-off retro superhero cape`,
             offhand: $item`Roman Candelabra`,
+            acc1: $item`Heartstone`,
             modes: {
               retrocape: ["heck", "hold"],
-            }
+            },
           },
         }),
       post: (): void => {
@@ -112,10 +154,33 @@ const Weapon: CSQuest = {
       },
       combat: new CSStrategy(() =>
         Macro.trySkill($skill`Perpetrate Mild Evil`)
+          .trySkill($skill`Steal Monster's Heart`)
           .trySkill($skill`Blow the Green Candle!`)
           .trySkill($skill`Feel Hatred`)
           .kill(),
       ),
+    },
+    {
+      name: "Heartstone: Medieval MAGE Mayhem",
+      ready: () => !have($effect`Feeling Lost`) && get("heartstoneLetters") === "MAG",
+      completed: () => have($effect`Medieval Mage Mayhem`),
+      do: () => {
+        if (get("_latteBanishUsed")) {
+          Latte.fill("pumpkin", "cinnamon", "vanilla");
+        }
+
+        peridotMacro(
+          $location`The Edge of the Swamp`,
+          $monster`swamp entity`,
+          Macro.trySkill($skill`Steal Monster's Heart`).skill($skill`Throw Latte on Opponent`),
+        );
+      },
+      outfit: () => ({
+        offhand: $item`latte lovers member's mug`,
+        acc1: $item`Peridot of Peril`,
+        acc2: $item`Heartstone`,
+        familiar: getBestFamiliar(false),
+      }),
     },
     {
       name: "Heartstone: get U",
