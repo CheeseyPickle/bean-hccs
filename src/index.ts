@@ -180,6 +180,9 @@ function setup() {
   visitUrl("shop.php?whichshop=armory&action=talk");
   runChoice(1);
 
+  // unlock edge of the swamp
+  visitUrl("place.php?whichplace=canadia&action=lc_marty");
+
   // unlock FantasyRealm
   if (!have($item`FantasyRealm G. E. M.`)) {
     cliExecute("make FantasyRealm Mage's Hat");
