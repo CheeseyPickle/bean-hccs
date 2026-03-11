@@ -1,28 +1,17 @@
-import { PRE_QUEST, POST_QUEST } from "./globaltasks";
-import {
-  Engine,
-  getTasks,
-  Outfit,
-  OutfitSpec,
-  Quest,
-  Task,
-} from "grimoire-kolmafia";
+import { Engine, getTasks, Outfit, OutfitSpec, Quest, Task } from "grimoire-kolmafia";
 import {
   chatPrivate,
   cliExecute,
   print,
   readCcs,
   setAutoAttack,
+  useSkill,
   visitUrl,
   writeCcs,
 } from "kolmafia";
-import {
-  $effect,
-  CommunityService,
-  get,
-  PropertiesManager,
-  uneffect,
-} from "libram";
+import { $effect, $skill, CommunityService, get, PropertiesManager, uneffect } from "libram";
+
+import { PRE_QUEST, POST_QUEST } from "./globaltasks";
 import { printModtrace } from "./lib";
 
 type Service = {
@@ -35,10 +24,7 @@ type Misc = {
   type: "MISC";
   name: string;
 };
-export type CSQuest = Quest<Task> & { turnsSpent?: number | (() => number) } & (
-    | Service
-    | Misc
-  ) & {
+export type CSQuest = Quest<Task> & { turnsSpent?: number | (() => number) } & (Service | Misc) & {
     modifiers?: string[];
     outfit?(): OutfitSpec;
   };
@@ -54,17 +40,13 @@ export class CSEngine extends Engine<never, Task> {
     super(getTasks([PRE_QUEST, quest, POST_QUEST]));
     this.csOptions = quest;
     this.turnsSpent = quest.turnsSpent;
-    this.name =
-      this.csOptions.type === "MISC"
-        ? this.csOptions.name
-        : this.csOptions.test.statName;
+    this.name = this.csOptions.type === "MISC" ? this.csOptions.name : this.csOptions.test.statName;
   }
 
   destruct(): void {
     setAutoAttack(0);
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-empty-function
   initPropertiesManager(): void {}
   private static initiate(): void {
     CSEngine.propertyManager.set({
@@ -139,9 +121,7 @@ export class CSEngine extends Engine<never, Task> {
       if (result === "failed") throw new Error(warning);
 
       if (result === "already completed")
-        throw new Error(
-          `Libram thinks we already completed ${this.name} but we beg to differ`,
-        );
+        throw new Error(`Libram thinks we already completed ${this.name} but we beg to differ`);
     } finally {
       this.destruct();
     }
@@ -158,7 +138,7 @@ export class CSEngine extends Engine<never, Task> {
         if (type === "MISC" || !quest.test.isDone()) {
           const engine = new CSEngine(quest);
           engine.runTest();
-          quest.modifiers && printModtrace(quest.modifiers);
+          if (quest.modifiers) printModtrace(quest.modifiers);
         }
       }
 
@@ -169,9 +149,7 @@ export class CSEngine extends Engine<never, Task> {
 
       if (get("_cloudTalkSmoker")) {
         print(
-          `${get("_cloudTalkSmoker").slice(10)} has a message for you: ${get(
-            "_cloudTalkMessage",
-          )}`,
+          `${get("_cloudTalkSmoker").slice(10)} has a message for you: ${get("_cloudTalkMessage")}`,
         );
       }
 
@@ -190,6 +168,7 @@ export class CSEngine extends Engine<never, Task> {
       chatPrivate("Buffy", "30 Ghostly Shell");
       chatPrivate("Buffy", "30 Astral Shell");
       chatPrivate("Buffy", "30 Elemental Saucesphere");
+      useSkill($skill`Heartstone: %buff`);
 
       cliExecute("restart; scripts/login.ash;");
     } finally {

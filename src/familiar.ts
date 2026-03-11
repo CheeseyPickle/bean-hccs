@@ -1,21 +1,8 @@
-import {
-  commonFamiliarWeightBuffs,
-  famPool,
-  potionTask,
-  skillTask,
-} from "./commons";
-import { CSQuest } from "./engine";
 import { equip, useSkill } from "kolmafia";
-import {
-  $effect,
-  $familiar,
-  $item,
-  $skill,
-  $slot,
-  CommunityService,
-  get,
-  have,
-} from "libram";
+import { $effect, $familiar, $item, $skill, $slot, CommunityService, get, have } from "libram";
+
+import { commonFamiliarWeightBuffs, famPool, potionTask, skillTask } from "./commons";
+import { CSQuest } from "./engine";
 
 const MODIFIERS = ["Familiar Weight"];
 

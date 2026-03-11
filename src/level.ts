@@ -1,8 +1,3 @@
-import { CSStrategy, Macro } from "./combatMacros";
-import { aprilShieldTask, beachTask, potionTask, skillTask } from "./commons";
-import { CSQuest } from "./engine";
-import { peridotMacro, sausageFightGuaranteed } from "./lib";
-import { chooseBestFamiliar, levelUniform, uniform } from "./outfit";
 import { OutfitSpec, Task } from "grimoire-kolmafia";
 import {
   buy,
@@ -45,14 +40,18 @@ import {
   TrainSet,
 } from "libram";
 
+import { CSStrategy, Macro } from "./combatMacros";
+import { aprilShieldTask, beachTask, potionTask, skillTask } from "./commons";
+import { CSQuest } from "./engine";
+import { peridotMacro, sausageFightGuaranteed } from "./lib";
+import { chooseBestFamiliar, levelUniform, uniform } from "./outfit";
+
 const levellingComplete =
-  myBasestat($stat`Mysticality`) >= 210 &&
-  get("_neverendingPartyFreeTurns") >= 10;
+  myBasestat($stat`Mysticality`) >= 210 && get("_neverendingPartyFreeTurns") >= 10;
 let lovePotionConsidered = false;
 
 const foldshirt = (): void => {
-  if (!have($item`makeshift garbage shirt`))
-    cliExecute("fold makeshift garbage shirt");
+  if (!have($item`makeshift garbage shirt`)) cliExecute("fold makeshift garbage shirt");
 };
 
 const famWeightSkills = $skills`Blood Bond, Leash of Linguini, Empathy of the Newt, Only Dogs Love a Drunken Sailor`;
@@ -186,9 +185,7 @@ const Level: CSQuest = {
         use(1, mascara);
       },
     },
-    ...$items`votive of confidence, natural magick candle, gummi snake`.map(
-      potionTask,
-    ),
+    ...$items`votive of confidence, natural magick candle, gummi snake`.map(potionTask),
     {
       name: "Bat Wings Rest!",
       ready: () => get("_batWingsRestUsed") < 11 && myMp() < 80,
@@ -235,17 +232,13 @@ const Level: CSQuest = {
       completed: () => get("_questPartyFair") !== "unstarted",
       do: (): void => {
         visitUrl("adventure.php?snarfblat=528");
-        const choice = ["food", "booze"].includes(get("_questPartyFairQuest"))
-          ? 1
-          : 2;
+        const choice = ["food", "booze"].includes(get("_questPartyFairQuest")) ? 1 : 2;
         runChoice(choice);
       },
     },
     {
       name: "Heartstone get V",
-      completed: () =>
-        get("heartstoneLetters") === "JIV" ||
-        have($effect`[1701]Hip to the Jive`),
+      completed: () => get("heartstoneLetters") === "JIV" || have($effect`[1701]Hip to the Jive`),
       ready: () =>
         get("heartstoneLetters") === "JI" &&
         PeridotOfPeril.canImperil($location`The Haunted Kitchen`),
@@ -253,9 +246,7 @@ const Level: CSQuest = {
         peridotMacro(
           $location`The Haunted Kitchen`,
           $monster`possessed silverware drawer`,
-          Macro.trySkill($skill`Steal Monster's Heart`).skill(
-            $skill`Throw Latte on Opponent`,
-          ),
+          Macro.trySkill($skill`Steal Monster's Heart`).skill($skill`Throw Latte on Opponent`),
         );
       },
       outfit: () =>
@@ -280,15 +271,9 @@ const Level: CSQuest = {
       combat: new CSStrategy(() =>
         Macro.externalIf(
           get("heartstoneLetters") === "JIV",
-          Macro.if_(
-            $monster`sausage goblin`,
-            Macro.skill($skill`Steal Monster's Heart`),
-          ),
+          Macro.if_($monster`sausage goblin`, Macro.skill($skill`Steal Monster's Heart`)),
         )
-          .externalIf(
-            !get("noncombatForcerActive"),
-            Macro.skill($skill`Launch spikolodon spikes`),
-          )
+          .externalIf(!get("noncombatForcerActive"), Macro.skill($skill`Launch spikolodon spikes`))
           .easyFight()
           .trySkill($skill`Heartstone: %kill`)
           .skill($skill`Stuffed Mortar Shell`)
@@ -409,9 +394,7 @@ const Level: CSQuest = {
       name: "Autumnaton NEP",
       ready: () =>
         AutumnAton.available() &&
-        AutumnAton.availableLocations().includes(
-          $location`The Neverending Party`,
-        ),
+        AutumnAton.availableLocations().includes($location`The Neverending Party`),
       completed: () => !AutumnAton.available(),
       do: () => {
         AutumnAton.sendTo($location`The Neverending Party`, true);
@@ -435,22 +418,16 @@ const Level: CSQuest = {
         Macro.trySkill($skill`Entangling Noodles`)
           .externalIf(
             get("_neverendingPartyFreeTurns") > 1 && get("_feelPrideUsed") < 3, // make sure bowling sideways before feel pride
-            Macro.trySkill($skill`Feel Pride`).trySkill(
-              $skill`Cincho: Confetti Extravaganza`,
-            ),
+            Macro.trySkill($skill`Feel Pride`).trySkill($skill`Cincho: Confetti Extravaganza`),
           )
-          .externalIf(
-            haveEffect($effect`Wolfish Form`) < 1,
-            Macro.trySkill($skill`Become a Wolf`),
-          )
+          .externalIf(haveEffect($effect`Wolfish Form`) < 1, Macro.trySkill($skill`Become a Wolf`))
           .default(true),
       ),
       choices: { [1324]: 5 },
     },
     {
       name: "Freekill NEP",
-      completed: () =>
-        get("_clubEmTimeUsed") >= 5 && get("_bczSweatBulletsCasts") >= 3,
+      completed: () => get("_clubEmTimeUsed") >= 5 && get("_bczSweatBulletsCasts") >= 3,
       do: $location`The Neverending Party`,
       outfit: (): OutfitSpec => {
         foldshirt();

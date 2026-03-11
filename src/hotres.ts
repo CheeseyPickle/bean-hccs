@@ -1,7 +1,3 @@
-import { CSStrategy, Macro } from "./combatMacros";
-import { beachTask, commonFamiliarWeightBuffs, skillTask } from "./commons";
-import { CSQuest } from "./engine";
-import { uniform } from "./outfit";
 import { visitUrl } from "kolmafia";
 import {
   $effect,
@@ -14,6 +10,11 @@ import {
   get,
   have,
 } from "libram";
+
+import { CSStrategy, Macro } from "./combatMacros";
+import { beachTask, commonFamiliarWeightBuffs, skillTask } from "./commons";
+import { CSQuest } from "./engine";
+import { uniform } from "./outfit";
 
 const buffs = $effects`Elemental Saucesphere, Feeling Peaceful, Astral Shell`;
 
@@ -72,12 +73,7 @@ const HotRes: CSQuest = {
           .skill($skill`Fire Extinguisher: Foam Yourself`)
           .skill($skill`Use the Force`),
       ),
-      post: () =>
-        visitUrl(
-          `desc_item.php?whichitem=${
-            $item`industrial fire extinguisher`.descid
-          }`,
-        ),
+      post: () => visitUrl(`desc_item.php?whichitem=${$item`industrial fire extinguisher`.descid}`),
     },
   ],
 };

@@ -1,11 +1,5 @@
 import { OutfitSpec } from "grimoire-kolmafia";
-import {
-  availableAmount,
-  cliExecute,
-  handlingChoice,
-  runChoice,
-  use,
-} from "kolmafia";
+import { availableAmount, cliExecute, handlingChoice, runChoice, use } from "kolmafia";
 import {
   $effect,
   $familiar,
@@ -19,6 +13,7 @@ import {
   get,
   have,
 } from "libram";
+
 import { CSStrategy, Macro } from "./combatMacros";
 import { skillTask, potionTask, songTask, aprilShieldTask } from "./commons";
 import { CSQuest } from "./engine";
@@ -37,8 +32,7 @@ const ItemDrop: CSQuest = {
   tasks: [
     {
       name: "Batform + Pirate Locket",
-      ready: () =>
-        !get("_locketMonstersFought").includes("Black Crayon Pirate"),
+      ready: () => !get("_locketMonstersFought").includes("Black Crayon Pirate"),
       completed: () => have($effect`Bat-Adjacent Form`),
       do: (): void => {
         CombatLoversLocket.reminisce($monster`Black Crayon Pirate`);
@@ -87,10 +81,7 @@ const ItemDrop: CSQuest = {
       completed: () => get("_clanFortuneBuffUsed"),
       do: () => cliExecute("fortune buff item"),
     },
-    songTask(
-      $effect`Fat Leon's Phat Loot Lyric`,
-      $effect`The Magical Mojomuscular Melody`,
-    ),
+    songTask($effect`Fat Leon's Phat Loot Lyric`, $effect`The Magical Mojomuscular Melody`),
     skillTask($skill`The Spirit of Taking`),
     skillTask($skill`Who's Going to Pay This Drunken Sailor?`),
     skillTask($skill`Feel Lost`),

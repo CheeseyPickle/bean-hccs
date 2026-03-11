@@ -1,14 +1,6 @@
 import { OutfitSpec } from "grimoire-kolmafia";
 import { cliExecute, equip, Familiar, Item, useFamiliar } from "kolmafia";
-import {
-  $effect,
-  $familiar,
-  $item,
-  $items,
-  $slot,
-  CommunityService,
-  have,
-} from "libram";
+import { $effect, $familiar, $item, $items, $slot, CommunityService, have } from "libram";
 
 const DEFAULT_UNIFORM = (): OutfitSpec => ({
   hat: $item`Daylight Shavings Helmet`,
@@ -31,9 +23,7 @@ export function getBestFamiliar(canAttack: boolean): Familiar {
     return $familiar`Mini-Trainbot`;
   } else if (
     canAttack &&
-    ![$effect`Shortly Stacked`, $item`short stack of pancakes`].some((x) =>
-      have(x),
-    ) &&
+    ![$effect`Shortly Stacked`, $item`short stack of pancakes`].some((x) => have(x)) &&
     !CommunityService.FamiliarWeight.isDone()
   ) {
     return $familiar`Shorter-Order Cook`;
@@ -72,14 +62,11 @@ type UniformOptions = { changes: OutfitSpec; canAttack: boolean };
 const DEFAULT_OPTIONS = { changes: {} as OutfitSpec, canAttack: true };
 export function uniform(options: Partial<UniformOptions> = {}): OutfitSpec {
   const { changes, canAttack } = { ...DEFAULT_OPTIONS, ...options };
-  if ("familiar" in changes && !("famequip" in changes))
-    changes.famequip = $item`tiny stillsuit`;
+  if ("familiar" in changes && !("famequip" in changes)) changes.famequip = $item`tiny stillsuit`;
   return { ...DEFAULT_UNIFORM(), ...chooseBestFamiliar(canAttack), ...changes };
 }
 
-export function levelUniform(
-  options: Partial<{ changes: OutfitSpec }> = {},
-): OutfitSpec {
+export function levelUniform(options: Partial<{ changes: OutfitSpec }> = {}): OutfitSpec {
   cliExecute("fold garbage shirt");
   return {
     ...chooseBestFamiliar(true),

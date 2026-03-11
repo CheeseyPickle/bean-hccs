@@ -1,7 +1,8 @@
-import { songTask } from "./commons";
-import { CSQuest } from "./engine";
 import { drink, monkeyPaw, use } from "kolmafia";
 import { $effect, $item, get, have } from "libram";
+
+import { songTask } from "./commons";
+import { CSQuest } from "./engine";
 
 // Tests after are fam weight, hot res, weapon and spell
 const RESERVED_WISHES = 0;
@@ -10,8 +11,7 @@ const Drink: CSQuest = {
   name: "Drink Pilsners",
   type: "MISC",
   completed: () =>
-    !(have($item`astral pilsner`) || have($effect`Salty Mouth`)) &&
-    !have($item`astral six-pack`),
+    !(have($item`astral pilsner`) || have($effect`Salty Mouth`)) && !have($item`astral six-pack`),
   tasks: [
     {
       name: "Open Pilsners",
@@ -21,9 +21,7 @@ const Drink: CSQuest = {
     songTask($effect`Ode to Booze`, $effect`The Magical Mojomuscular Melody`),
     {
       name: "Wish for Salty Mouth",
-      ready: () =>
-        get("_monkeyPawWishesUsed") + RESERVED_WISHES < 5 &&
-        have($item`astral pilsner`),
+      ready: () => get("_monkeyPawWishesUsed") + RESERVED_WISHES < 5 && have($item`astral pilsner`),
       completed: () => have($effect`Salty Mouth`),
       do: () => monkeyPaw($effect`Salty Mouth`),
     },

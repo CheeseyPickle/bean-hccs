@@ -37,6 +37,7 @@ import {
   set,
   unequip,
 } from "libram";
+
 import { CSStrategy, Macro } from "./combatMacros";
 import { horsery, horse, wishEffect } from "./lib";
 import { uniform } from "./outfit";
@@ -74,7 +75,7 @@ export function aprilShieldTask(x: Skill): Task {
     if (APRIL_SHIELD_SKILL_TO_EFFECT[x.id] === undefined)
       throw `Casting ${x.name} with the shower thoughts shield doesn't do anything`;
     return {
-      name: "April Shower Thoughts Shield: " + x.name,
+      name: `April Shower Thoughts Shield: ${x.name}`,
       completed: () => have(APRIL_SHIELD_SKILL_TO_EFFECT[x.id]),
       ready: () => myMp() >= mpCost(x),
       do: () => useSkill(x),
@@ -102,8 +103,7 @@ export function genieWishTask(effect: Effect): Task {
   return {
     name: `Genie Wish: ${effect}`,
     completed: () => have(effect),
-    ready: () =>
-      availableAmount($item`pocket wish`) + 3 - get("_genieWishesUsed") > 0,
+    ready: () => availableAmount($item`pocket wish`) + 3 - get("_genieWishesUsed") > 0,
     do: () => wishEffect(effect),
     limit: { tries: 1 },
   };
@@ -129,16 +129,12 @@ export function potionTask(item: Item): Task {
   };
 }
 
-export function songTask(
-  song: Effect | Skill,
-  shrugSong: Effect | Skill,
-): Task {
+export function songTask(song: Effect | Skill, shrugSong: Effect | Skill): Task {
   const { wantedSongSkill, wantedSongEffect } =
     song instanceof Effect
       ? { wantedSongSkill: toSkill(song), wantedSongEffect: song }
       : { wantedSongSkill: song, wantedSongEffect: toEffect(song) };
-  const shrugSongEffect =
-    shrugSong instanceof Effect ? shrugSong : toEffect(shrugSong);
+  const shrugSongEffect = shrugSong instanceof Effect ? shrugSong : toEffect(shrugSong);
   return {
     name: song.name,
     completed: () => have(wantedSongEffect),
@@ -164,10 +160,7 @@ export function restore(effects: Effect[]): Task {
     name: "Restore",
     completed: () => effects.every((e) => have(e)),
     do: () => {
-      if (
-        !have($item`magical sausage`) &&
-        have($item`magical sausage casing`)
-      ) {
+      if (!have($item`magical sausage`) && have($item`magical sausage casing`)) {
         create(1, $item`magical sausage`);
       }
       if (have($item`magical sausage`)) {
@@ -203,9 +196,7 @@ export function meteorShower(): Task {
         },
       }),
     choices: { [1387]: 3 },
-    combat: new CSStrategy(() =>
-      Macro.skill($skill`Meteor Shower`).skill($skill`Use the Force`),
-    ),
+    combat: new CSStrategy(() => Macro.skill($skill`Meteor Shower`).skill($skill`Use the Force`)),
     post: () => {
       if (have($effect`Meteor Showered`)) showers++;
       set("_meteorShowerUses", showers);

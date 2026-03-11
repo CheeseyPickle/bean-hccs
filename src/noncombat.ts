@@ -1,19 +1,4 @@
-import {
-  commonFamiliarWeightBuffs,
-  famPool,
-  potionTask,
-  restore,
-  skillTask,
-  songTask,
-} from "./commons";
-import { CSQuest } from "./engine";
-import {
-  availableAmount,
-  cliExecute,
-  equip,
-  retrieveItem,
-  useSkill,
-} from "kolmafia";
+import { availableAmount, cliExecute, equip, retrieveItem, useSkill } from "kolmafia";
 import {
   $effect,
   $effects,
@@ -26,6 +11,16 @@ import {
   get,
   have,
 } from "libram";
+
+import {
+  commonFamiliarWeightBuffs,
+  famPool,
+  potionTask,
+  restore,
+  skillTask,
+  songTask,
+} from "./commons";
+import { CSQuest } from "./engine";
 
 const Noncombat: CSQuest = {
   name: "Noncombat",
@@ -73,13 +68,8 @@ const Noncombat: CSQuest = {
     skillTask($effect`Smooth Movements`),
     skillTask($effect`Feeling Lonely`),
     skillTask($effect`Hiding From Seekers`),
-    songTask(
-      $effect`The Sonata of Sneakiness`,
-      $effect`Fat Leon's Phat Loot Lyric`,
-    ),
-    restore(
-      $effects`Smooth Movements, The Sonata of Sneakiness, Hiding From Seekers`,
-    ),
+    songTask($effect`The Sonata of Sneakiness`, $effect`Fat Leon's Phat Loot Lyric`),
+    restore($effects`Smooth Movements, The Sonata of Sneakiness, Hiding From Seekers`),
     potionTask($item`shady shades`),
     // monkeyWishTask($effect`Disquiet Riot`),
     // {

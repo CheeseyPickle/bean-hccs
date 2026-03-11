@@ -98,9 +98,7 @@ export function ensureItem(quantity: number, it: Item): void {
     buy(quantity - availableAmount(it), it);
   }
   if (availableAmount(it) < quantity) {
-    throw `Could not buy ${quantity} of item ${it.name}: only ${availableAmount(
-      it
-    )}.`;
+    throw `Could not buy ${quantity} of item ${it.name}: only ${availableAmount(it)}.`;
   }
 }
 
@@ -127,8 +125,8 @@ export function ensureHermitItem(quantity: number, it: Item): void {
   const count = quantity - availableAmount(it);
   while (
     availableAmount($item`worthless trinket`) +
-    availableAmount($item`worthless gewgaw`) +
-    availableAmount($item`worthless knick-knack`) <
+      availableAmount($item`worthless gewgaw`) +
+      availableAmount($item`worthless knick-knack`) <
     count
   ) {
     ensureItem(1, $item`chewing gum on a string`);
@@ -138,11 +136,7 @@ export function ensureHermitItem(quantity: number, it: Item): void {
   retrieveItem(count, it);
 }
 
-export function ensureNpcEffect(
-  ef: Effect,
-  quantity: number,
-  potion: Item
-): void {
+export function ensureNpcEffect(ef: Effect, quantity: number, potion: Item): void {
   if (haveEffect(ef) === 0) {
     ensureItem(quantity, potion);
     if (!cliExecute(ef.default) || haveEffect(ef) === 0) {
@@ -200,11 +194,7 @@ export function wishEffect(ef: Effect): void {
   }
 }
 
-export function pullIfPossible(
-  quantity: number,
-  it: Item,
-  maxPrice: number
-): boolean {
+export function pullIfPossible(quantity: number, it: Item, maxPrice: number): boolean {
   if (pullsRemaining() > 0) {
     const quantityPull = Math.max(0, quantity - availableAmount(it));
     if (shopAmount(it) > 0) {
@@ -220,8 +210,7 @@ export function pullIfPossible(
 
 export function ensurePullEffect(ef: Effect, it: Item): void {
   if (haveEffect(ef) === 0) {
-    if (availableAmount(it) > 0 || pullIfPossible(1, it, 50000))
-      ensureEffect(ef);
+    if (availableAmount(it) > 0 || pullIfPossible(1, it, 50000)) ensureEffect(ef);
   }
 }
 
@@ -241,9 +230,7 @@ const songSlots = [
 const allKnownSongs = ([] as Effect[]).concat(...songSlots);
 const allSongs = Skill.all()
   .filter(
-    (skill) =>
-      toStringAsh(skill.class as unknown as string) === "Accordion Thief" &&
-      skill.buff
+    (skill) => toStringAsh(skill.class as unknown as string) === "Accordion Thief" && skill.buff,
   )
   .map((skill) => toEffect(skill));
 export function openSongSlot(song: Effect): void {
@@ -282,16 +269,12 @@ export function withMacro<T>(macro: Macro, action: () => T): T {
 }
 
 export function adventureWithCarolGhost(effect: Effect, macro?: Macro): void {
-  if (haveEffect($effect`Feeling Lost`))
-    abort("Attempting to Carol Ghost while feeling lost");
+  if (haveEffect($effect`Feeling Lost`)) abort("Attempting to Carol Ghost while feeling lost");
 
   if (
     have($effect`Holiday Yoked`) ||
     have($effect`Do You Crush What I Crush?`) ||
-    have(
-      $effect`Let It Snow/Boil/Stink/Frighten/Grease` ||
-      have($effect`Crimbo Wrapping`)
-    )
+    have($effect`Let It Snow/Boil/Stink/Frighten/Grease` || have($effect`Crimbo Wrapping`))
   ) {
     // allow carol ghosting again if getting same effect and have a custom macro
     if (!have(effect) || !macro) {
@@ -393,23 +376,15 @@ export function multiFightAutoAttack(): void {
   }
 }
 
-export function advMacro(
-  location: Location,
-  macro: Macro
-): void {
+export function advMacro(location: Location, macro: Macro): void {
   macro.setAutoAttack();
   visitUrl(toUrl(location));
 }
 
-export function mapMacro(
-  location: Location,
-  monster: Monster,
-  macro: Macro
-): void {
+export function mapMacro(location: Location, monster: Monster, macro: Macro): void {
   macro.setAutoAttack();
   useSkill($skill`Map the Monsters`);
-  if (!get("mappingMonsters"))
-    throw `I am not actually mapping anything. Weird!`;
+  if (!get("mappingMonsters")) throw `I am not actually mapping anything. Weird!`;
   else {
     while (get("mappingMonsters")) {
       visitUrl(toUrl(location));
@@ -419,17 +394,11 @@ export function mapMacro(
   }
 }
 
-export function peridotMacro(
-  location: Location,
-  monster: Monster,
-  macro: Macro
-): void {
+export function peridotMacro(location: Location, monster: Monster, macro: Macro): void {
   macro.setAutoAttack();
   // Potentially figure out how codpiece works
-  if (!PeridotOfPeril.canImperil(location))
-    throw`You can't use Peridot in this location!`;
-  else if (equippedAmount($item`Peridot of Peril`) === 0)
-    throw `You don't have Peridot equipped!`;
+  if (!PeridotOfPeril.canImperil(location)) throw `You can't use Peridot in this location!`;
+  else if (equippedAmount($item`Peridot of Peril`) === 0) throw `You don't have Peridot equipped!`;
   else if (PeridotOfPeril.zonesToday().includes(location))
     throw `You've already periled here today!`;
   else {
@@ -442,10 +411,7 @@ export function peridotMacro(
 }
 
 export function voterMonsterNow(): boolean {
-  return (
-    totalTurnsPlayed() % 11 === 1 &&
-    get("lastVoteMonsterTurn") < totalTurnsPlayed()
-  );
+  return totalTurnsPlayed() % 11 === 1 && get("lastVoteMonsterTurn") < totalTurnsPlayed();
 }
 
 function replaceAll(str: string, searchValue: string, replaceValue: string): string {
@@ -462,7 +428,7 @@ export function printModtrace(modifiers: string | string[], baseModifier?: strin
       const baseModifiers = new Map(
         modifiers.map((key) => {
           return [key, 1];
-        })
+        }),
       );
 
       modifiers.forEach((keyThis) => {
@@ -491,7 +457,7 @@ export function printModtrace(modifiers: string | string[], baseModifier?: strin
       let htmlOutput = cliExecuteOutput(`modtrace ${baseModifier}`);
       let htmlHeader = htmlOutput.substring(
         htmlOutput.indexOf("<tr>") + 4,
-        htmlOutput.indexOf("</tr>")
+        htmlOutput.indexOf("</tr>"),
       );
       let headers = [] as string[];
       let headerMatches = htmlHeader.match("(>)(.*?)(</td>)");
@@ -506,13 +472,13 @@ export function printModtrace(modifiers: string | string[], baseModifier?: strin
       headers = headers.slice(2);
 
       const exactModifierColIdx = headers.findIndex(
-        (header) => header.toLowerCase() === baseModifier.toLowerCase()
+        (header) => header.toLowerCase() === baseModifier.toLowerCase(),
       );
 
       if (exactModifierColIdx === -1) {
         print(
           `Could not find exact string match of ${baseModifier} in ${modifiers.toString()}`,
-          "red"
+          "red",
         );
         return;
       }
@@ -522,7 +488,7 @@ export function printModtrace(modifiers: string | string[], baseModifier?: strin
       const modifierVals = new Map(
         headers.map((header) => {
           return [header, 0];
-        })
+        }),
       );
 
       const lowerCaseModifiers = modifiers.map((modifier) => modifier.toLowerCase());
@@ -534,7 +500,7 @@ export function printModtrace(modifiers: string | string[], baseModifier?: strin
 
       htmlOutput = htmlOutput.substring(
         htmlOutput.indexOf("</tr>") + 5,
-        htmlOutput.indexOf("</table>")
+        htmlOutput.indexOf("</table>"),
       );
 
       while (htmlOutput.length > 0) {
@@ -628,6 +594,6 @@ export function hasNcBird(): boolean {
     .some((mod) => mod.includes("Combat Rate: -"));
 }
 
-export function hasLoathingIdolCharge() : boolean {
+export function hasLoathingIdolCharge(): boolean {
   return have(toItem(11263)) || have(toItem(11277)) || have(toItem(11278)) || have(toItem(11279));
 }

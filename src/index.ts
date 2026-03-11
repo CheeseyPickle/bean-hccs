@@ -4,7 +4,6 @@ import {
   availableAmount,
   buy,
   cliExecute,
-  create,
   eatsilent,
   equip,
   equippedItem,
@@ -43,6 +42,7 @@ import {
   TakerSpace,
   withChoice,
 } from "libram";
+
 import { Macro } from "./combatMacros";
 import Drink from "./drink";
 import { CSEngine } from "./engine";
@@ -61,10 +61,10 @@ import {
   tryUse,
 } from "./lib";
 import Noncombat from "./noncombat";
+import { useBestFamiliar } from "./outfit";
 import Spell from "./spell";
 import { Hitpoints, Moxie, Muscle, Mysticality } from "./stattest";
 import Weapon from "./weapon";
-import { useBestFamiliar } from "./outfit";
 
 function doGuaranteedGoblin() {
   // kill a kramco for the sausage before coiling wire
@@ -82,10 +82,7 @@ function doGuaranteedGoblin() {
       $location`Noob Cave`,
       Macro.if_(
         `!monsterid ${$monster`sausage goblin`.id}`,
-        new Macro().if_(
-          `!monsterid ${$monster`time cop`.id}`,
-          new Macro().step("abort"),
-        ),
+        new Macro().if_(`!monsterid ${$monster`time cop`.id}`, new Macro().step("abort")),
       ).step(Macro.easyFight().itemSkills().kill()),
     );
     equip(offHand);
@@ -104,26 +101,17 @@ const getBatteries = () => {
 function vote() {
   if (!get("_voteToday")) {
     visitUrl("place.php?whichplace=town_right&action=townright_vote");
-    visitUrl(
-      "choice.php?option=1&whichchoice=1331&g=2&local%5B%5D=2&local%5B%5D=3",
-    );
+    visitUrl("choice.php?option=1&whichchoice=1331&g=2&local%5B%5D=2&local%5B%5D=3");
     visitUrl("place.php?whichplace=town_right&action=townright_vote"); // Let mafia see the voted values
   }
 }
 
 function equipKramcoOutfit() {
   cliExecute("umbrella ml");
-  new Requirement(
-    ["100 mysticality experience percent, mysticality experience"],
-    {
-      forceEquip: [
-        $item`makeshift garbage shirt`,
-        $item`unbreakable umbrella`,
-        $item`Möbius ring`,
-      ],
-      preventEquip: [$item`Daylight Shavings Helmet`],
-    },
-  ).maximize();
+  new Requirement(["100 mysticality experience percent, mysticality experience"], {
+    forceEquip: [$item`makeshift garbage shirt`, $item`unbreakable umbrella`, $item`Möbius ring`],
+    preventEquip: [$item`Daylight Shavings Helmet`],
+  }).maximize();
 }
 
 function setup() {
@@ -230,9 +218,7 @@ function doDailies() {
   visitUrl("council.php"); // Initialize council.
   visitUrl("clan_viplounge.php?action=fwshop"); // manual visit to fireworks shop to allow purchases
   visitUrl("clan_viplounge.php?action=lookingglass&whichfloor=2"); // get DRINK ME potion
-  visitUrl(
-    "shop.php?whichshop=lathe&action=buyitem&quantity=1&whichrow=1162&pwd",
-  ); // lathe wand
+  visitUrl("shop.php?whichshop=lathe&action=buyitem&quantity=1&whichrow=1162&pwd"); // lathe wand
 
   vote();
 
@@ -285,9 +271,7 @@ function doDailies() {
   buy($coinmaster`Mr. Store 2002`, 1, $item`Charter: Nellyville`);
   buy($coinmaster`Mr. Store 2002`, 1, $item`Loathing Idol Microphone`);
 
-  cliExecute(
-    "pantogram mysticality|cold|nail clippings|some self-respect|your hopes|silent",
-  );
+  cliExecute("pantogram mysticality|cold|nail clippings|some self-respect|your hopes|silent");
 }
 
 function getHeartstoneJ() {
@@ -296,10 +280,7 @@ function getHeartstoneJ() {
   ensureEffect($effect`Pasta Oneness`);
 
   // Get J from filthy hippy jewelry maker
-  if (
-    !have($effect`Everything Looks Green`) &&
-    get("heartstoneLetters") === ""
-  ) {
+  if (!have($effect`Everything Looks Green`) && get("heartstoneLetters") === "") {
     useBestFamiliar(false);
     new Requirement(["init"], {
       forceEquip: [
@@ -315,9 +296,7 @@ function getHeartstoneJ() {
     peridotMacro(
       $location`The Hippy Camp`,
       $monster`filthy hippy jewelry maker`,
-      Macro.trySkill($skill`Steal Monster's Heart`).skill(
-        $skill`Blow the Green Candle!`,
-      ),
+      Macro.trySkill($skill`Steal Monster's Heart`).skill($skill`Blow the Green Candle!`),
     );
   }
 }
@@ -328,18 +307,15 @@ function getSkellyFruits() {
   ensureEffect($effect`Pasta Oneness`);
 
   useBestFamiliar(false);
-  new Requirement(
-    ["100 mysticality experience percent, mysticality experience"],
-    {
-      forceEquip: [
-        $item`Peridot of Peril`,
-        $item`Heartstone`,
-        $item`latte lovers member's mug`,
-        $item`Jurassic Parka`,
-      ],
-      preventEquip: [$item`Daylight Shavings Helmet`, $item`bat wings`],
-    },
-  ).maximize();
+  new Requirement(["100 mysticality experience percent, mysticality experience"], {
+    forceEquip: [
+      $item`Peridot of Peril`,
+      $item`Heartstone`,
+      $item`latte lovers member's mug`,
+      $item`Jurassic Parka`,
+    ],
+    preventEquip: [$item`Daylight Shavings Helmet`, $item`bat wings`],
+  }).maximize();
 
   cliExecute("parka acid");
 

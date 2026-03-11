@@ -8,19 +8,11 @@ import {
   totalTurnsPlayed,
   useSkill,
 } from "kolmafia";
-import {
-  $effect,
-  $item,
-  $location,
-  $skill,
-  AutumnAton,
-  CommunityService,
-  get,
-  have,
-} from "libram";
+import { $effect, $item, $location, $skill, AutumnAton, CommunityService, get, have } from "libram";
+
 import { CSStrategy, Macro } from "./combatMacros";
 import { sausageFightGuaranteed, voterMonsterNow } from "./lib";
-import { getBestFamiliar, levelUniform } from "./outfit";
+import { levelUniform } from "./outfit";
 
 const PRE_QUEST: Quest<Task> = {
   name: "Pre-Quest Global",
@@ -75,8 +67,7 @@ const POST_QUEST: Quest<Task> = {
         !have($effect`Feeling Lost`) &&
         !have($effect`Meteor Showered`) &&
         !have($effect`Fireproof Foam Suit`) &&
-        (CommunityService.FamiliarWeight.isDone() ||
-          have($effect`[1701]Hip to the Jive`)), // We use post-wire guarenteed goblin to get E for heartstone
+        (CommunityService.FamiliarWeight.isDone() || have($effect`[1701]Hip to the Jive`)), // We use post-wire guarenteed goblin to get E for heartstone
       outfit: (): OutfitSpec => {
         return levelUniform({
           changes: {
@@ -85,11 +76,7 @@ const POST_QUEST: Quest<Task> = {
         });
       },
       do: $location`Noob Cave`,
-      combat: new CSStrategy(() =>
-        Macro.itemSkills()
-          .easyFight()
-          .kill(),
-      ),
+      combat: new CSStrategy(() => Macro.itemSkills().easyFight().kill()),
       choices: { [1562]: myParadoxicity() >= 1 ? 7 : 19 },
       limit: { tries: 3 },
     },

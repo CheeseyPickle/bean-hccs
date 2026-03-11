@@ -1,12 +1,4 @@
-import {
-  aprilShieldTask,
-  beachTask,
-  potionTask,
-  restore,
-  skillTask,
-  songTask,
-} from "./commons";
-import { CSQuest } from "./engine";
+import { Task } from "grimoire-kolmafia";
 import { buy, create, use } from "kolmafia";
 import {
   $effect,
@@ -18,7 +10,9 @@ import {
   CommunityService,
   have,
 } from "libram";
-import { Task } from "grimoire-kolmafia";
+
+import { aprilShieldTask, beachTask, potionTask, restore, skillTask, songTask } from "./commons";
+import { CSQuest } from "./engine";
 
 const SKILL_BUFFS = {
   MUSCLE: $effects`Rage of the Reindeer, Quiet Determination`,
@@ -95,10 +89,7 @@ const Mysticality: CSQuest = {
   turnsSpent: 0,
   maxTurns: 1,
   tasks: [
-    songTask(
-      $effect`The Magical Mojomuscular Melody`,
-      $effect`Ur-Kel's Aria of Annoyance`,
-    ),
+    songTask($effect`The Magical Mojomuscular Melody`, $effect`Ur-Kel's Aria of Annoyance`),
     ...skillBuffTasks("MYSTICALITY"),
     aprilShieldTask($skill`Manicotti Meditation`),
     aprilShieldTask($skill`Moxie of the Mariachi`),

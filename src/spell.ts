@@ -1,17 +1,9 @@
+import { cliExecute, create, myMeat, use, useSkill } from "kolmafia";
+import { $effect, $effects, $familiar, $item, $skill, CommunityService, get, have } from "libram";
+
 import { buskTasks, potionTask, restore, skillTask, songTask } from "./commons";
 import { CSQuest } from "./engine";
 import { ensureItem } from "./lib";
-import { cliExecute, create, myMeat, use, useSkill } from "kolmafia";
-import {
-  $effect,
-  $effects,
-  $familiar,
-  $item,
-  $skill,
-  CommunityService,
-  get,
-  have,
-} from "libram";
 
 const buffs = $effects`Carol of the Hells, Arched Eyebrow of the Archmage, Up To 11`;
 // const chefstaves = $items`Staff of the Roaring Hearth, Staff of Kitchen Royalty, Staff of the Deepest Freeze, Staff of Frozen Lard, Staff of the Peppermint Twist, Staff of the Roaring Hearth`;
@@ -44,10 +36,7 @@ const Spell: CSQuest = {
     },
     skillTask($skill`Simmer`), // In case April Shower fails
     ...buffs.map(skillTask),
-    songTask(
-      $effect`Jackasses' Symphony of Destruction`,
-      $effect`Ode to Booze`,
-    ),
+    songTask($effect`Jackasses' Symphony of Destruction`, $effect`Ode to Booze`),
     restore(buffs),
     skillTask($skill`Spirit of Cayenne`),
     potionTask($item`battery (AAA)`),
@@ -63,16 +52,10 @@ const Spell: CSQuest = {
     },
     {
       name: "Play Pool",
-      completed: () =>
-        get("_poolGames") >= 3 || have($effect`Mental A-cue-ity`),
+      completed: () => get("_poolGames") >= 3 || have($effect`Mental A-cue-ity`),
       do: () => cliExecute("pool 1"),
     },
-    ...buskTasks(
-      5,
-      $item`prismatic beret`,
-      $item`Jurassic Parka`,
-      $item`old sweatpants`,
-    ), // Human-Elf Hybrid (100 % spell dmg)
+    ...buskTasks(5, $item`prismatic beret`, $item`Jurassic Parka`, $item`old sweatpants`), // Human-Elf Hybrid (100 % spell dmg)
     {
       name: "Make & Use Cordial",
       completed: () => have($effect`Concentration`),
