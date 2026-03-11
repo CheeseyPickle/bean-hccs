@@ -16,7 +16,6 @@ import {
   $location,
   $monster,
   $skill,
-  adventureMacro,
   CombatLoversLocket,
   CommunityService,
   ensureEffect,
@@ -30,8 +29,8 @@ import {
 import { CSStrategy, Macro } from "./combatMacros";
 import { beachTask, buskTasks, famPool, potionTask, restore, skillTask, songTask } from "./commons";
 import { CSQuest } from "./engine";
-import { ensureMp, peridotMacro } from "./lib";
-import { getBestFamiliar, uniform } from "./outfit";
+import { advMacro, ensureMp, peridotMacro } from "./lib";
+import { chooseBestFamiliar, uniform } from "./outfit";
 
 const buffs = $effects`Carol of the Bulls, Rage of the Reindeer, Scowl of the Auk, Tenacity of the Snapper, Disdain of the War Snapper, Bloodbathed, Song of the North`;
 
@@ -69,10 +68,7 @@ const Weapon: CSQuest = {
     ...buffs.map(skillTask),
     restore(buffs),
     skillTask($effect`Frenzied, Bloody`),
-    songTask(
-      $effect`Jackasses' Symphony of Destruction`,
-      $effect`Ode to Booze`,
-    ),
+    songTask($effect`Jackasses' Symphony of Destruction`, $effect`Ode to Booze`),
     beachTask($effect`Lack of Body-Building`),
     famPool(),
     {
@@ -85,7 +81,7 @@ const Weapon: CSQuest = {
         peridotMacro(
           $location`An Unusually Quiet Barroom Brawl`,
           $monster`gator-human hybrid`,
-          Macro.trySkill($skill`Steal Monster's Heart`)
+          Macro.skill($skill`Steal Monster's Heart`)
             .easyFight()
             .trySkill($skill`Heartstone: %kill`)
             .skill($skill`Stuffed Mortar Shell`)
@@ -97,7 +93,7 @@ const Weapon: CSQuest = {
       outfit: () => ({
         acc1: $item`Peridot of Peril`,
         acc2: $item`Heartstone`,
-        familiar: getBestFamiliar(true),
+        ...chooseBestFamiliar(true),
       }),
     },
     {
@@ -109,17 +105,18 @@ const Weapon: CSQuest = {
           Latte.fill("pumpkin", "cinnamon", "vanilla");
         }
 
-        adventureMacro(
+        advMacro(
           $location`Noob Cave`,
-          Macro.trySkill($skill`Steal Monster's Heart`)
-            .trySkill($skill`Throw Latte on Opponent`)
-            .trySkill($skill`Feel Hatred`),
+          Macro.skill($skill`Steal Monster's Heart`).skill($skill`Throw Latte on Opponent`),
         );
       },
       outfit: () => ({
         offhand: $item`latte lovers member's mug`,
         acc1: $item`Heartstone`,
-        familiar: getBestFamiliar(false),
+        // Random accessories to prevent peridot from being equipped
+        acc2: $item`astral belt`,
+        acc3: $item`backup camera`,
+        ...chooseBestFamiliar(false),
       }),
     },
     {
@@ -153,11 +150,9 @@ const Weapon: CSQuest = {
         }
       },
       combat: new CSStrategy(() =>
-        Macro.trySkill($skill`Perpetrate Mild Evil`)
-          .trySkill($skill`Steal Monster's Heart`)
-          .trySkill($skill`Blow the Green Candle!`)
-          .trySkill($skill`Feel Hatred`)
-          .kill(),
+        Macro.skill($skill`Perpetrate Mild Evil`)
+          .skill($skill`Steal Monster's Heart`)
+          .skill($skill`Blow the Green Candle!`),
       ),
     },
     {
@@ -172,46 +167,40 @@ const Weapon: CSQuest = {
         peridotMacro(
           $location`The Edge of the Swamp`,
           $monster`swamp entity`,
-          Macro.trySkill($skill`Steal Monster's Heart`).skill($skill`Throw Latte on Opponent`),
+          Macro.skill($skill`Steal Monster's Heart`).skill($skill`Throw Latte on Opponent`),
         );
       },
       outfit: () => ({
         offhand: $item`latte lovers member's mug`,
         acc1: $item`Peridot of Peril`,
         acc2: $item`Heartstone`,
-        familiar: getBestFamiliar(false),
+        ...chooseBestFamiliar(false),
       }),
     },
     {
       name: "Heartstone: get U",
       ready: () =>
         !have($effect`Feeling Lost`) &&
-        (get("heartstoneLetters") === "" ||
-          get("heartstoneLetters").length === 4),
-      completed: () =>
-        get("heartstoneLetters") === "U" || have($effect`Spit Upon`),
+        (get("heartstoneLetters") === "" || get("heartstoneLetters").length === 4),
+      completed: () => get("heartstoneLetters") === "U" || have($effect`Spit Upon`),
       do: () => {
         peridotMacro(
           $location`The Overgrown Lot`,
           $monster`malt liquor golem`,
-          Macro.trySkill($skill`Steal Monster's Heart`).skill(
-            $skill`Reflex Hammer`,
-          ),
+          Macro.skill($skill`Steal Monster's Heart`).skill($skill`Reflex Hammer`),
         );
       },
       outfit: () => ({
         acc1: $item`Peridot of Peril`,
         acc2: $item`Heartstone`,
         acc3: $item`Lil' Doctor™ bag`,
-        familiar: getBestFamiliar(false),
+        ...chooseBestFamiliar(false),
       }),
     },
     {
       name: "Heartstone: get UP",
-      ready: () =>
-        !have($effect`Feeling Lost`) && get("heartstoneLetters") === "U",
-      completed: () =>
-        get("heartstoneLetters") === "UP" || have($effect`Spit Upon`),
+      ready: () => !have($effect`Feeling Lost`) && get("heartstoneLetters") === "U",
+      completed: () => get("heartstoneLetters") === "UP" || have($effect`Spit Upon`),
       do: () => {
         if (get("_latteBanishUsed")) {
           Latte.fill("pumpkin", "cinnamon", "vanilla");
@@ -220,59 +209,50 @@ const Weapon: CSQuest = {
         peridotMacro(
           $location`The Obligatory Pirate's Cove`,
           $monster`sassy pirate`,
-          Macro.trySkill($skill`Steal Monster's Heart`).skill(
-            $skill`Throw Latte on Opponent`,
-          ),
+          Macro.skill($skill`Steal Monster's Heart`).skill($skill`Throw Latte on Opponent`),
         );
       },
       outfit: () => ({
         offhand: $item`latte lovers member's mug`,
         acc1: $item`Peridot of Peril`,
         acc2: $item`Heartstone`,
-        familiar: getBestFamiliar(false),
+        ...chooseBestFamiliar(false),
       }),
     },
     {
       name: "Heartstone: get UPO",
-      ready: () =>
-        !have($effect`Feeling Lost`) && get("heartstoneLetters") === "UP",
-      completed: () =>
-        get("heartstoneLetters") === "UPO" || have($effect`Spit Upon`),
+      ready: () => !have($effect`Feeling Lost`) && get("heartstoneLetters") === "UP",
+      completed: () => get("heartstoneLetters") === "UPO" || have($effect`Spit Upon`),
       do: () => {
         peridotMacro(
           $location`The Haunted Pantry`,
           $monster`undead elbow macaroni`,
-          Macro.trySkill($skill`Steal Monster's Heart`).skill(
-            $skill`Reflex Hammer`,
-          ),
+          Macro.skill($skill`Steal Monster's Heart`).skill($skill`Reflex Hammer`),
         );
       },
       outfit: () => ({
         acc1: $item`Peridot of Peril`,
         acc2: $item`Heartstone`,
         acc3: $item`Lil' Doctor™ bag`,
-        familiar: getBestFamiliar(false),
+        ...chooseBestFamiliar(false),
       }),
     },
     {
       name: "Heartstone: spit UPON",
-      ready: () =>
-        !have($effect`Feeling Lost`) && get("heartstoneLetters") === "UPO",
+      ready: () => !have($effect`Feeling Lost`) && get("heartstoneLetters") === "UPO",
       completed: () => have($effect`Spit Upon`),
       do: () => {
         peridotMacro(
           $location`The Haiku Dungeon`,
           $monster`ancient insane monk`,
-          Macro.trySkill($skill`Steal Monster's Heart`).skill(
-            $skill`Reflex Hammer`,
-          ),
+          Macro.skill($skill`Steal Monster's Heart`).skill($skill`Reflex Hammer`),
         );
       },
       outfit: () => ({
         acc1: $item`Peridot of Peril`,
         acc2: $item`Heartstone`,
         acc3: $item`Lil' Doctor™ bag`,
-        familiar: getBestFamiliar(false),
+        ...chooseBestFamiliar(false),
       }),
     },
     ...buskTasks(
@@ -319,8 +299,7 @@ const Weapon: CSQuest = {
     {
       name: "Yeg's Toothbrush",
       ready: () => !get("_cargoPocketEmptied"),
-      completed: () =>
-        have($item`Yeg's Motel toothbrush`) || have($effect`Rictus of Yeg`),
+      completed: () => have($item`Yeg's Motel toothbrush`) || have($effect`Rictus of Yeg`),
       do: () => cliExecute("cargo 284"),
     },
     potionTask($item`Yeg's Motel toothbrush`),

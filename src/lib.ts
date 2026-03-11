@@ -393,6 +393,14 @@ export function multiFightAutoAttack(): void {
   }
 }
 
+export function advMacro(
+  location: Location,
+  macro: Macro
+): void {
+  macro.setAutoAttack();
+  visitUrl(toUrl(location));
+}
+
 export function mapMacro(
   location: Location,
   monster: Monster,
@@ -420,7 +428,7 @@ export function peridotMacro(
   // Potentially figure out how codpiece works
   if (!PeridotOfPeril.canImperil(location))
     throw`You can't use Peridot in this location!`;
-  else if (equippedAmount($item`Peridot of Peril`) == 0)
+  else if (equippedAmount($item`Peridot of Peril`) === 0)
     throw `You don't have Peridot equipped!`;
   else if (PeridotOfPeril.zonesToday().includes(location))
     throw `You've already periled here today!`;
