@@ -2,11 +2,15 @@ import {
   availableAmount,
   cliExecute,
   eat,
+  getDwelling,
   handlingChoice,
   myHp,
   myMaxhp,
   runChoice,
+  totalFreeRests,
+  useFamiliar,
   useSkill,
+  visitUrl,
 } from "kolmafia";
 import {
   $effect,
@@ -267,18 +271,21 @@ const Weapon: CSQuest = {
       $item`makeshift garbage shirt`,
       $item`alpha-mail pants`,
     ), // Sparkly (200 % spell dmg)
-    ...buskTasks(
-      3,
-      $item`prismatic beret`,
-      $item`makeshift garbage shirt`,
-      $item`troutpiece`,
-    ), // Feline Ferocity (100 % weapon dmg)
-    ...buskTasks(
-      4,
-      $item`prismatic beret`,
-      $item`Jurassic Parka`,
-      $item`chain-mail monokini`,
-    ), // Nigh-Invincible (100 % weapon & spell dmg)
+    ...buskTasks(3, $item`prismatic beret`, $item`makeshift garbage shirt`, $item`troutpiece`), // Feline Ferocity (100 % weapon dmg)
+    ...buskTasks(4, $item`prismatic beret`, $item`Jurassic Parka`, $item`chain-mail monokini`), // Nigh-Invincible (100 % weapon & spell dmg)
+    {
+      name: "Pyramid Power",
+      ready: () =>
+        totalFreeRests() > get("timesRested") &&
+        getDwelling() === $item`BRICKO pyramid` &&
+        get("_pyramidRestEffectsGained") < 3,
+      completed: () => have($effect`Pyramid Power`),
+      do: () => {
+        useFamiliar($familiar`Skeleton of Crimbo Past`);
+        visitUrl("campground.php?action=rest");
+      },
+      limit: { tries: 1 },
+    },
     potionTask($item`corrupted marrow`),
     {
       name: "Swagger",
