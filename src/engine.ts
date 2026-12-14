@@ -144,7 +144,6 @@ export class CSEngine extends Engine<never, Task> {
 
       CommunityService.donate();
       cliExecute("refresh all");
-      uneffect($effect`Feeling Lost`);
       cliExecute(get("kingLiberatedScript"));
 
       if (get("_cloudTalkSmoker")) {
@@ -161,6 +160,9 @@ export class CSEngine extends Engine<never, Task> {
 
       print("Pulling stuff from storage... This will take a while...");
       visitUrl("inventory.php?action=pullall&pwd=");
+      
+      uneffect($effect`Feeling Lost`);
+      uneffect($effect`Cowrruption`);
 
       // Post-CS run stuff personalized to me
       chatPrivate("Buffy", "1000 Jingle Bells");

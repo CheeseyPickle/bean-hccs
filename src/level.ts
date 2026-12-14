@@ -33,6 +33,7 @@ import {
   $skills,
   $stat,
   AutumnAton,
+  CommunityService,
   get,
   have,
   MayamCalendar,
@@ -92,7 +93,7 @@ const loveEffect = $effect`Tainted Love Potion`;
 const Level: CSQuest = {
   type: "MISC",
   name: "Level",
-  completed: () => levellingComplete,
+  completed: () => levellingComplete || CommunityService.Moxie.isDone(),
   tasks: [
     {
       name: "Maintain HP",
