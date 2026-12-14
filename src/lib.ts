@@ -405,7 +405,7 @@ export function peridotMacro(location: Location, monster: Monster, macro: Macro)
     while (!PeridotOfPeril.zonesToday().includes(location)) {
       visitUrl(toUrl(location));
       runChoice(1, `bandersnatch=${monster.id}`);
-      runCombat(macro.toString());
+      runCombat(Macro.if_(monster, macro).toString());
     }
   }
 }
