@@ -13,9 +13,9 @@
   "author": "Blake Badders",
   "license": "MIT",
   "dependencies": {
-    "grimoire-kolmafia": "^0.3.33",
-    "kolmafia": "^5.28936.0",
-    "libram": "^0.11.19"
+    "grimoire-kolmafia": "^0.3.36",
+    "kolmafia": "^5.29520.0",
+    "libram": "^0.11.45"
   },
   "devDependencies": {
     "@babel/cli": "^7.28.6",
@@ -36,9 +36,9 @@
     "esbuild-plugin-babel": "^0.2.3",
     "eslint": "^9.39.2",
     "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-libram": "^0.5.3",
-    "jiti": "^2.6.1",
+    "eslint-plugin-libram": "^0.6.0",
     "install": "^0.13.0",
+    "jiti": "^2.6.1",
     "patch-package": "^8.0.1",
     "prettier": "^3.8.1",
     "typescript": "^5.9.3",

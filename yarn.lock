@@ -1117,10 +1117,27 @@
     "@jridgewell/resolve-uri" "^3.1.0"
     "@jridgewell/sourcemap-codec" "^1.4.14"
 
+"@mikro-orm/core@^7.0.14":
+  version "7.2.14"
+  resolved "https://registry.yarnpkg.com/@mikro-orm/core/-/core-7.2.14.tgz#762065d2439fd75f7e816de1dffd65deca6d94c4"
+  integrity sha512-fompiJbQlBhK0LjLUqJi1ebQu8FoG4OMK7McwWgEhtLL0k3S0tdZqAyvvDLd+OvB4izFyPUCday3eLIz6ExXFw==
+
+"@mikro-orm/sql@^7.0.14":
+  version "7.2.14"
+  resolved "https://registry.yarnpkg.com/@mikro-orm/sql/-/sql-7.2.14.tgz#6a53f38e5fe86d19266578f9a2479c9f08c3321f"
+  integrity sha512-1INnh4CsaJkcw2D8w+H0+fCHkgjjodQXiFa41y5SQ8mEdwabhTGIwS+AkF3CfggFDcnrRSEh+mCNuzxnz968Ng==
+  dependencies:
+    kysely "0.29.9"
+
 "@nicolo-ribaudo/chokidar-2@2.1.8-no-fsevents.3":
   version "2.1.8-no-fsevents.3"
   resolved "https://registry.yarnpkg.com/@nicolo-ribaudo/chokidar-2/-/chokidar-2-2.1.8-no-fsevents.3.tgz#323d72dd25103d0c4fbdce89dadf574a787b1f9b"
   integrity sha512-s88O1aVtXftvp5bCPB7WnmXc5IwOZZ7YPuwNPt+GtOOXpPvad1LfbmjYv+qII7zP6RU2QGnqve27dnLycEnyEQ==
+
+"@sqlite.org/sqlite-wasm@~3.51.2-build9":
+  version "3.51.2-build9"
+  resolved "https://registry.yarnpkg.com/@sqlite.org/sqlite-wasm/-/sqlite-wasm-3.51.2-build9.tgz#e61d88382a952f557450342d139134a429609b9e"
+  integrity sha512-tj2Sa6X4gVZqS9SiT2xlEeChSUklSGq8Hz6zKNbHW6NRiGyrSXiFcspnrWru1wPBT76RX/VxweESKxawCxfDxg==
 
 "@trivago/prettier-plugin-sort-imports@^6.0.2":
   version "6.0.2"
@@ -1514,10 +1531,15 @@ core-js-compat@^3.48.0:
   dependencies:
     browserslist "^4.28.1"
 
-core-js@^3.16.4, core-js@^3.47.0:
+core-js@^3.47.0:
   version "3.48.0"
   resolved "https://registry.yarnpkg.com/core-js/-/core-js-3.48.0.tgz#1f813220a47bbf0e667e3885c36cd6f0593bf14d"
   integrity sha512-zpEHTy1fjTMZCKLHUZoVeylt9XrzaIN2rbPXEt0k+q7JE5CkCZdo6bNq55bn24a69CH7ErAVLKijxJja4fw+UQ==
+
+core-js@^3.50.0:
+  version "3.51.0"
+  resolved "https://registry.yarnpkg.com/core-js/-/core-js-3.51.0.tgz#9a7b197159ab83173b50efbe0c4846bec94b3abb"
+  integrity sha512-7bDKx/5jm5MxzsXxc93g6Z2+4ZsuT/MddrfRmTDJNAkWsYWHU8EVNEsBiIEWnMAMCHMmRfUEjkuo3jeNBOIHRw==
 
 cross-spawn@^7.0.3, cross-spawn@^7.0.6:
   version "7.0.6"
@@ -1528,10 +1550,16 @@ cross-spawn@^7.0.3, cross-spawn@^7.0.6:
     shebang-command "^2.0.0"
     which "^2.0.1"
 
-data-of-loathing@^2.6.2:
-  version "2.6.2"
-  resolved "https://registry.yarnpkg.com/data-of-loathing/-/data-of-loathing-2.6.2.tgz#b3f12d348dba44e4e3b4e892f36c2938d40bc1ee"
-  integrity sha512-/cldchEU08vJTx0HTP7Cxl1yMOuWfQa9yPFcOFfOzxdPyPsp8/L9ZtmTqWuJyL80rVz+gZa2GyLGQ24oLbxaaQ==
+data-of-loathing@^3.2.2:
+  version "3.2.2"
+  resolved "https://registry.yarnpkg.com/data-of-loathing/-/data-of-loathing-3.2.2.tgz#3e0ce2686d45f8226c2b3d13d3365c6e581f5f46"
+  integrity sha512-jdOdSySUswEhwmqSGHWyvuwxqnFu6+AW2m11oHgkwbrq53jEKhXjcj75xHQMESbg3loBb1TAJ8qvPoDhGBBzxA==
+  dependencies:
+    "@mikro-orm/core" "^7.0.14"
+    "@mikro-orm/sql" "^7.0.14"
+    "@sqlite.org/sqlite-wasm" "~3.51.2-build9"
+    env-paths "^4.0.0"
+    kysely "^0.28.17"
 
 debug@^4.1.0, debug@^4.3.1, debug@^4.3.2, debug@^4.4.3:
   version "4.4.3"
@@ -1572,6 +1600,13 @@ entities@^7.0.0:
   version "7.0.1"
   resolved "https://registry.yarnpkg.com/entities/-/entities-7.0.1.tgz#26e8a88889db63417dcb9a1e79a3f1bc92b5976b"
   integrity sha512-TWrgLOFUQTH994YUyl1yT4uyavY5nNB5muff+RtWaqNVCAK408b5ZnnbNAUEWLTCpum9w6arT70i1XdQ4UeOPA==
+
+env-paths@^4.0.0:
+  version "4.0.0"
+  resolved "https://registry.yarnpkg.com/env-paths/-/env-paths-4.0.0.tgz#d0bb1f84a81d2542581bf7b7e8085d0683b39097"
+  integrity sha512-pxP8eL2SwwaTRi/KHYwLYXinDs7gL3jxFcBYmEdYfZmZXbaVDvdppd0XBU8qVz03rDfKZMXg1omHCbsJjZrMsw==
+  dependencies:
+    is-safe-filename "^0.1.0"
 
 es-define-property@^1.0.0, es-define-property@^1.0.1:
   version "1.0.1"
@@ -1642,12 +1677,12 @@ eslint-config-prettier@^10.1.8:
   resolved "https://registry.yarnpkg.com/eslint-config-prettier/-/eslint-config-prettier-10.1.8.tgz#15734ce4af8c2778cc32f0b01b37b0b5cd1ecb97"
   integrity sha512-82GZUjRS0p/jganf6q1rEO25VSoHH0hKPCTrgillPjdI/3bgBhAE1QzHrHTizjpRvy6pGAvKjDJtk2pF9NDq8w==
 
-eslint-plugin-libram@^0.5.3:
-  version "0.5.3"
-  resolved "https://registry.yarnpkg.com/eslint-plugin-libram/-/eslint-plugin-libram-0.5.3.tgz#287dae19267ccad78c44145229afaac9165fb616"
-  integrity sha512-F2mLTf5T1OxP9VX8tA8gRSJJqHVHihCoJKTJEDOwYgEDuexeoxaBnnroc2lCYdvsCn1H+DFKFsYsL7zJFsfsrg==
+eslint-plugin-libram@^0.6.0:
+  version "0.6.0"
+  resolved "https://registry.yarnpkg.com/eslint-plugin-libram/-/eslint-plugin-libram-0.6.0.tgz#1a6d7cee8f603767d29c5ba49f4d9c890ba2178f"
+  integrity sha512-mFj5n0KdBBUl2liJuEINJbbDX6zb25KdcpJvvRY+GSlMLMHdIIKVz4UqyWEVOFk6ovetAgNk5LrmQNG8uXS1kg==
   dependencies:
-    data-of-loathing "^2.6.2"
+    data-of-loathing "^3.2.2"
     entities "^7.0.0"
 
 eslint-scope@^8.4.0:
@@ -1907,12 +1942,12 @@ graceful-fs@^4.1.11, graceful-fs@^4.1.6, graceful-fs@^4.2.0:
   resolved "https://registry.yarnpkg.com/graceful-fs/-/graceful-fs-4.2.11.tgz#4183e4e8bf08bb6e05bbb2f7d2e0c8f712ca40e3"
   integrity sha512-RbJ5/jmFcNNCcDV5o9eTnBLJ/HszWV0P73bc+Ff4nS/rJj+YaS6IGyiOL0VoBYX+l1Wrl3k63h/KrH+nhJ0XvQ==
 
-grimoire-kolmafia@^0.3.33:
-  version "0.3.33"
-  resolved "https://registry.yarnpkg.com/grimoire-kolmafia/-/grimoire-kolmafia-0.3.33.tgz#b56fa60cba48aea3fde88d68090ed2174a607b78"
-  integrity sha512-yidkJES1IKMAGuqAw8OLgX7p/XBcdDNXs2yt6zjP640ZgwFQKfLgxm42pdK/dt9WGzlSKMjIwrosndsENnOBNQ==
+grimoire-kolmafia@^0.3.36:
+  version "0.3.36"
+  resolved "https://registry.yarnpkg.com/grimoire-kolmafia/-/grimoire-kolmafia-0.3.36.tgz#00fa7a3dd2cf60c96f3715c78ab02c5d6634a0ea"
+  integrity sha512-PC99U/UfFGFEpcuJbIZbq3NFwonw8mFnLrMLO4lvUpwPubWkcW2Zl9VE6eLZcDYj+huxvosw7g2p3rd/DNypdw==
   dependencies:
-    core-js "^3.16.4"
+    core-js "^3.50.0"
 
 has-flag@^4.0.0:
   version "4.0.0"
@@ -2014,6 +2049,11 @@ is-number@^7.0.0:
   version "7.0.0"
   resolved "https://registry.yarnpkg.com/is-number/-/is-number-7.0.0.tgz#7535345b896734d5f80c4d06c50955527a14f12b"
   integrity sha512-41Cifkg6e8TylSpdtTpeLVMqvSBEVzTttHvERD741+pnZ8ANv0004MRL43QKPDlK9cGvNp6NZWZUBlbGXYxxng==
+
+is-safe-filename@^0.1.0:
+  version "0.1.1"
+  resolved "https://registry.yarnpkg.com/is-safe-filename/-/is-safe-filename-0.1.1.tgz#fb22eead097c614c47aa674de5d79a1648a53e66"
+  integrity sha512-4SrR7AdnY11LHfDKTZY1u6Ga3RuxZdl3YKWWShO5iyuG5h8QS4GD2tOb04peBJ5I7pXbR+CGBNEhTcwK+FzN3g==
 
 is-wsl@^2.1.1:
   version "2.2.0"
@@ -2118,10 +2158,20 @@ klaw-sync@^6.0.0:
   dependencies:
     graceful-fs "^4.1.11"
 
-kolmafia@^5.28936.0:
-  version "5.28939.0"
-  resolved "https://registry.yarnpkg.com/kolmafia/-/kolmafia-5.28939.0.tgz#755d31f19e3087b3e8fc38d37c78919f7272c236"
-  integrity sha512-dnkJZArdF9LRe6AVYWlisONdVq9uQl9E7Odbbg0P8jXpnTHA+LimWLyrDbCo02n1JEcRaXOE/pbAX7OMgkebOg==
+kolmafia@^5.29520.0:
+  version "5.29520.0"
+  resolved "https://registry.yarnpkg.com/kolmafia/-/kolmafia-5.29520.0.tgz#494ffa0a4f54551bd8ee913e07951f6d76354830"
+  integrity sha512-zYafYIQwVR5/+dEPZNYtNgTXIB+cqjwi947R/aEdmlvIMuKRAvRVwY4cviCIIziQ3IQUprC0ljqtnN7dQJ+qGQ==
+
+kysely@0.29.9:
+  version "0.29.9"
+  resolved "https://registry.yarnpkg.com/kysely/-/kysely-0.29.9.tgz#dc8cd9f4f9a3f02aff60b2038e83619f89a110cb"
+  integrity sha512-K48ErswC3MlIcBqR0pYIIEl+n9rIgwxgzaM1FxKHMXn7egxr1NHj7bCeF98mXl9A3/QoL5I7mo5S/mLXgeDgGA==
+
+kysely@^0.28.17:
+  version "0.28.20"
+  resolved "https://registry.yarnpkg.com/kysely/-/kysely-0.28.20.tgz#0ac6bd310dcb569510a27f8bd6565726b3a3c725"
+  integrity sha512-D7rXCs0Psxq2hqjg15PGzk/k2bsWY1ohT9o/Xzl8SzgWExT6GiHCz4Z0NP1z5uOE3WBG7gJ46kYdgLYCOlaLoA==
 
 levn@^0.4.1:
   version "0.4.1"
@@ -2131,10 +2181,10 @@ levn@^0.4.1:
     prelude-ls "^1.2.1"
     type-check "~0.4.0"
 
-libram@^0.11.19:
-  version "0.11.19"
-  resolved "https://registry.yarnpkg.com/libram/-/libram-0.11.19.tgz#5413841dc2bf6009214a60ff23d632ff4115568b"
-  integrity sha512-d89ytOn1omdslVT3RtimwHMbixKZ1AbnBTILO2MG2TyhnwiNdSBujK/552FZ1He4QXNW00sapOIuZ8sWSSlZ6g==
+libram@^0.11.45:
+  version "0.11.45"
+  resolved "https://registry.yarnpkg.com/libram/-/libram-0.11.45.tgz#216560b23e933dc27f6f4ea3631b30e3adc30c8f"
+  integrity sha512-ml9C+nA1HVbKJc7LQOySELJLs/qQBE3cRQRoCCq9xAHHoVSVucMXmHsegE126WQzyxj9C9KqnMGwKuiUhgFR+Q==
   dependencies:
     core-js "^3.47.0"
     entities "^7.0.0"
