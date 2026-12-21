@@ -8,13 +8,14 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "node build.mjs",
     "lint": "eslint src && prettier --check src",
-    "watch": "webpack --watch --progress"
+    "watch": "webpack --watch --progress",
+    "updateData": "node node_modules/eslint-plugin-libram/dist/loadData.js"
   },
   "author": "Blake Badders",
   "license": "MIT",
   "dependencies": {
     "grimoire-kolmafia": "^0.3.36",
-    "kolmafia": "^5.29520.0",
+    "kolmafia": "^5.29550.0",
     "libram": "^0.11.45"
   },
   "devDependencies": {
