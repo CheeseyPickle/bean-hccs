@@ -1,5 +1,5 @@
 import { Task } from "grimoire-kolmafia";
-import { buy, create, use } from "kolmafia";
+import { buy, create, myBasestat, myBuffedstat, use } from "kolmafia";
 import {
   $effect,
   $effects,
@@ -7,6 +7,7 @@ import {
   $item,
   $items,
   $skill,
+  $stat,
   CommunityService,
   have,
 } from "libram";
@@ -118,7 +119,6 @@ const Moxie: CSQuest = {
     aprilShieldTask($skill`Seal Clubbing Frenzy`),
     aprilShieldTask($skill`Sauce Contemplation`),
     ...$items`runproof mascara`.map(potionTask),
-    potionTask($item`pocket maze`),
     beachTask($effect`Pomp & Circumsands`),
     {
       name: "Butt-Rock Hair",
@@ -129,6 +129,14 @@ const Moxie: CSQuest = {
         use(1, spray);
       },
     },
+    {
+      name: "Pocket Maze (maybe)",
+      ready: () => have($item`pocket maze`),
+      completed: () => (myBuffedstat($stat`Moxie`) - myBasestat($stat`Moxie`)) / 30 >= 59,
+      do: (): void => {
+        use(1, $item`pocket maze`);
+      }
+    }
   ],
 };
 

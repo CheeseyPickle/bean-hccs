@@ -137,7 +137,6 @@ const Level: CSQuest = {
       completed: () => !!get("_campAwayCloudBuffs"),
       do: () => visitUrl("place.php?whichplace=campaway&action=campaway_sky"),
     },
-    // monkeyWishTask($effect`Different Way of Seeing Things`),
     {
       name: "abstraction: category",
       ready: () => have($item`abstraction: category`),
@@ -187,6 +186,7 @@ const Level: CSQuest = {
       },
     },
     ...$items`votive of confidence, natural magick candle, gummi snake`.map(potionTask),
+    potionTask($item`Napalm In The Morning™ candle`),
     {
       name: "Bat Wings Rest!",
       ready: () => get("_batWingsRestUsed") < 11 && myMp() < 80,
@@ -448,6 +448,10 @@ const Level: CSQuest = {
           .if_($monster`time cop`, Macro.default(true))
           .trySkill($skill`Bowl Sideways`)
           .skill($skill`Sing Along`)
+          .externalIf(
+            have($item`Interesting Coin`) && !get("_interestingCoinHeads"),
+            Macro.item($item`Interesting Coin`),
+          )
           .trySkill($skill`Club 'Em Back in Time`)
           .trySkill($skill`BCZ: Sweat Bullets`)
           .abort(),
