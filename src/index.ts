@@ -101,14 +101,14 @@ const getBatteries = () => {
 function vote() {
   if (!get("_voteToday")) {
     visitUrl("place.php?whichplace=town_right&action=townright_vote");
-    visitUrl("choice.php?option=1&whichchoice=1331&g=2&local%5B%5D=2&local%5B%5D=3");
+    visitUrl("choice.php?option=1&whichchoice=1331&g=2&local%5B%5D=2&local%5B%5D=2");
     visitUrl("place.php?whichplace=town_right&action=townright_vote"); // Let mafia see the voted values
   }
 }
 
 function equipKramcoOutfit() {
   cliExecute("umbrella ml");
-  new Requirement(["100 mysticality experience percent, mysticality experience"], {
+  new Requirement(["100 muscle experience percent, muscle experience"], {
     forceEquip: [$item`makeshift garbage shirt`, $item`unbreakable umbrella`, $item`Möbius ring`],
     preventEquip: [$item`Daylight Shavings Helmet`],
   }).maximize();
@@ -271,7 +271,7 @@ function doDailies() {
   buy($coinmaster`Mr. Store 2002`, 1, $item`Charter: Nellyville`);
   buy($coinmaster`Mr. Store 2002`, 1, $item`Loathing Idol Microphone`);
 
-  cliExecute("pantogram mysticality|cold|nail clippings|some self-respect|your hopes|silent");
+  cliExecute("pantogram muscle|cold|nail clippings|some self-respect|your hopes|silent");
 }
 
 function getHeartstoneJ() {
@@ -307,7 +307,7 @@ function getSkellyFruits() {
   ensureEffect($effect`Pasta Oneness`);
 
   useBestFamiliar(false);
-  new Requirement(["100 mysticality experience percent, mysticality experience"], {
+  new Requirement(["100 muscle experience percent, muscle experience"], {
     forceEquip: [
       $item`Peridot of Peril`,
       $item`Heartstone`,
