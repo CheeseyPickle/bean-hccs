@@ -1,5 +1,5 @@
 import { Task } from "grimoire-kolmafia";
-import { buy, create, myBasestat, myBuffedstat, use } from "kolmafia";
+import { buy, cliExecute, create, myBasestat, myBuffedstat, use } from "kolmafia";
 import {
   $effect,
   $effects,
@@ -9,6 +9,7 @@ import {
   $skill,
   $stat,
   CommunityService,
+  get,
   have,
 } from "libram";
 
@@ -39,34 +40,6 @@ const Muscle: CSQuest = {
     modes: { retrocape: ["vampire", "thrill"] },
   }),
   tasks: [
-    {
-      name: "Make & Use Oil",
-      completed: () => have($effect`Expert Oiliness`),
-      ready: () => have($item`cherry`),
-      do: (): void => {
-        if (!have($item`oil of expertise`)) {
-          create(1, $item`oil of expertise`);
-        }
-        if (have($item`oil of expertise`)) {
-          use(1, $item`oil of expertise`);
-        }
-      },
-      limit: { tries: 1 },
-    },
-    {
-      name: "Make & Use Philter",
-      completed: () => have($effect`Phorcefullness`),
-      ready: () => have($item`lemon`),
-      do: (): void => {
-        if (!have($item`philter of phorce`)) {
-          create(1, $item`philter of phorce`);
-        }
-        if (have($item`philter of phorce`)) {
-          use(1, $item`philter of phorce`);
-        }
-      },
-      limit: { tries: 1 },
-    },
     ...skillBuffTasks("MUSCLE"),
     aprilShieldTask($skill`Patience of the Tortoise`),
     aprilShieldTask($skill`Disco Aerobics`),
@@ -90,6 +63,25 @@ const Mysticality: CSQuest = {
   turnsSpent: 0,
   maxTurns: 1,
   tasks: [
+    {
+      name: "Make & Use Oil",
+      completed: () => have($effect`Stabilizing Oiliness`),
+      ready: () => have($item`lime`),
+      do: (): void => {
+        if (!have($item`oil of stability`)) {
+          create(1, $item`oil of stability`);
+        }
+        if (have($item`oil of stability`)) {
+          use(1, $item`oil of stability`);
+        }
+      },
+      limit: { tries: 1 },
+    },
+    {
+      name: "Boxing Daybuff",
+      completed: () => get("_daycareSpa"),
+      do: () => cliExecute("daycare mysticality"), // Also gives +25% item drop...
+    },
     songTask($effect`The Magical Mojomuscular Melody`, $effect`Ur-Kel's Aria of Annoyance`),
     ...skillBuffTasks("MYSTICALITY"),
     aprilShieldTask($skill`Manicotti Meditation`),

@@ -31,7 +31,7 @@ import {
 } from "libram";
 
 import { CSStrategy, Macro } from "./combatMacros";
-import { beachTask, buskTasks, famPool, potionTask, restore, skillTask, songTask } from "./commons";
+import { buskTasks, famPool, potionTask, restore, skillTask, songTask } from "./commons";
 import { CSQuest } from "./engine";
 import { advMacro, ensureMp, peridotMacro } from "./lib";
 import { chooseBestFamiliar, uniform } from "./outfit";
@@ -73,7 +73,6 @@ const Weapon: CSQuest = {
     restore(buffs),
     skillTask($effect`Frenzied, Bloody`),
     songTask($effect`Jackasses' Symphony of Destruction`, $effect`Ode to Booze`),
-    beachTask($effect`Lack of Body-Building`),
     famPool(),
     {
       name: "Heartstone: get M",

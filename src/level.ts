@@ -23,6 +23,7 @@ import {
   visitUrl,
 } from "kolmafia";
 import {
+  $coinmaster,
   $effect,
   $familiar,
   $item,
@@ -48,7 +49,7 @@ import { peridotMacro, sausageFightGuaranteed } from "./lib";
 import { chooseBestFamiliar, levelUniform, uniform } from "./outfit";
 
 const levellingComplete =
-  myBasestat($stat`Mysticality`) >= 210 && get("_neverendingPartyFreeTurns") >= 10;
+  myBasestat($stat`Muscle`) >= 210 && get("_neverendingPartyFreeTurns") >= 10;
 let lovePotionConsidered = false;
 
 const foldshirt = (): void => {
@@ -61,9 +62,9 @@ const coldResSkills = $skills`Feel Peaceful, Elemental Saucesphere, Scarysauce, 
 
 const expSkills = $skills`Ur-Kel's Aria of Annoyance, Drescher's Annoying Noise, Pride of the Puffin, Carol of the Thrills`;
 
-const otherBuffs = $skills`Blood Bubble, Carol of the Hells, Sauce Monocle, Ghostly Shell, Singer's Faithful Ocelot`;
+const otherBuffs = $skills`Blood Bubble, Carol of the Hells, Sauce Monocle, Ghostly Shell, Singer's Faithful Ocelot, BCZ: Dial it up to 11`;
 
-const mystBuffs = $skills`Get Big, Stevedave's Shanty of Superiority, Feel Excitement, The Magical Mojomuscular Melody, Song of Bravado, Blessing of She-Who-Was, BCZ: Dial it up to 11, Heartstone: %buff`;
+const musBuffs = $skills`Get Big, Stevedave's Shanty of Superiority, Feel Excitement, Song of Bravado, Heartstone: %buff, Quiet Determination, Rage of the Reindeer, The Power Ballad of the Arrowsmith`;
 
 const CastSkills = (skillz: Skill[]): Task[] =>
   skillz
@@ -113,7 +114,7 @@ const Level: CSQuest = {
         const baseTrainConfig = [
           TrainSet.Station.TOWER_SEWAGE,
           TrainSet.Station.COAL_HOPPER,
-          TrainSet.Station.BRAIN_SILO,
+          TrainSet.Station.BRAWN_SILO,
           TrainSet.Station.WATER_BRIDGE,
           TrainSet.Station.VIEWING_PLATFORM,
           TrainSet.Station.GAIN_MEAT,
@@ -138,12 +139,11 @@ const Level: CSQuest = {
       do: () => visitUrl("place.php?whichplace=campaway&action=campaway_sky"),
     },
     {
-      name: "abstraction: category",
-      ready: () => have($item`abstraction: category`),
-      completed: () => have($effect`Category`),
-      do: () => chew(1, $item`abstraction: category`),
+      name: "abstraction: purpose",
+      ready: () => have($item`abstraction: purpose`),
+      completed: () => have($effect`Purpose`),
+      do: () => chew(1, $item`abstraction: purpose`),
     },
-    skillTask($skill`Inscrutable Gaze`),
     {
       name: "Go to Nellyville",
       ready: () => have($item`Charter: Nellyville`),
@@ -153,18 +153,12 @@ const Level: CSQuest = {
     {
       name: "April Shower",
       completed: () => get("_aprilShower"),
-      do: () => cliExecute("shower lukewarm"),
+      do: () => cliExecute("shower warm"),
     },
     {
       name: "Daycare Scavenge",
       completed: () => get("_daycareGymScavenges") > 0,
       do: () => cliExecute("daycare scavenge free"),
-    },
-    // monkeyWishTask($effect`A Contender`),
-    {
-      name: "Boxing Daybuff",
-      completed: () => get("_daycareSpa"),
-      do: () => cliExecute("daycare mysticality"),
     },
     {
       name: "Smile of Lyle",
@@ -175,6 +169,25 @@ const Level: CSQuest = {
       name: "Telescope",
       completed: () => get("telescopeLookedHigh"),
       do: () => cliExecute("telescope look high"),
+    },
+    {
+      name: "Go Get 'Em, Tiger!",
+      completed: () => have($effect`Go Get 'Em, Tiger!`),
+      do: (): void => {
+        const balm = $item`Ben-Gal™ Balm`;
+        if (!have(balm)) buy(1, balm);
+        use(1, balm);
+      },
+    },
+    {
+      name: "Invisible Hand",
+      completed: () => have($effect`Invisible Hand`),
+      ready: () => have($item`invisible hand`) || have($item`Interesting Coin`, 2),
+      do: (): void => {
+        const hand = $item`invisible hand`;
+        if (!have(hand)) buy($coinmaster`Spend your Interesting Coins`, 1, hand);
+        use(1, hand);
+      },
     },
     {
       name: "Glittering Eyelashes",
@@ -202,9 +215,11 @@ const Level: CSQuest = {
     ...CastSkills(coldResSkills),
     ...CastSkills(famWeightSkills),
     aprilShieldTask($skill`Empathy of the Newt`),
-    ...CastSkills(mystBuffs),
+    ...CastSkills(musBuffs),
+    aprilShieldTask($skill`Patience of the Tortoise`),
+    aprilShieldTask($skill`Disco Aerobics`),
     aprilShieldTask($skill`Manicotti Meditation`),
-    aprilShieldTask($skill`Moxie of the Mariachi`),
+    aprilShieldTask($skill`Sauce Contemplation`),
     // This doesn't seem to work out of CastSkills, for some reason
     skillTask($effect`Feeling Excited`),
     {
@@ -227,7 +242,7 @@ const Level: CSQuest = {
       do: () => cliExecute("rest free"),
     },
     beachTask($effect`You Learned Something Maybe!`),
-    beachTask($effect`We're All Made of Starfish`),
+    beachTask($effect`Lack of Body-Building`),
     {
       name: "NEP Quest",
       completed: () => get("_questPartyFair") !== "unstarted",
@@ -274,6 +289,7 @@ const Level: CSQuest = {
           get("heartstoneLetters") === "JIV",
           Macro.if_($monster`sausage goblin`, Macro.skill($skill`Steal Monster's Heart`)),
         )
+          .externalIf(haveEffect($effect`Wolfish Form`) < 1, Macro.trySkill($skill`Become a Wolf`))
           .externalIf(!get("noncombatForcerActive"), Macro.skill($skill`Launch spikolodon spikes`))
           .easyFight()
           .trySkill($skill`Heartstone: %kill`)
@@ -288,6 +304,7 @@ const Level: CSQuest = {
             hat: $item`Daylight Shavings Helmet`,
             shirt: $item`Jurassic Parka`,
             offhand: $item`Kramco Sausage-o-Matic™`,
+            back: $item`vampyric cloake`,
             acc3: $item`Heartstone`,
             ...chooseBestFamiliar(false),
             modes: {
@@ -297,11 +314,11 @@ const Level: CSQuest = {
         }),
     },
     {
-      name: "NEP Myst boost",
+      name: "NEP Mus boost",
       ready: () => get("noncombatForcerActive"),
-      completed: () => have($effect`Tomes of Opportunity`),
+      completed: () => have($effect`Spiced Up`),
       do: $location`The Neverending Party`,
-      choices: { 1324: 1, 1325: 2 },
+      choices: { 1324: 2, 1325: 2 },
       limit: { tries: 1 },
       outfit: () =>
         levelUniform({
@@ -315,15 +332,15 @@ const Level: CSQuest = {
       completed: () => !have($item`a ten-percent bonus`),
       do: () => use(1, $item`a ten-percent bonus`),
       outfit: () => ({
-        modifier: "Mysticality Experience Percent -tie",
+        modifier: "Muscle Experience Percent -tie",
       }),
     },
     {
       name: "Bastille",
       completed: () => get("_bastilleGames") > 0,
-      do: () => cliExecute("bastille myst brutalist gesture"),
+      do: () => cliExecute("bastille mus brutalist gesture"),
       outfit: () => ({
-        modifier: "Mysticality Experience Percent -tie",
+        modifier: "Muscle Experience Percent -tie",
       }),
     },
     {
@@ -331,8 +348,8 @@ const Level: CSQuest = {
       completed: () => !have($item`Mmm-brr! brand mouthwash`),
       do: () => use(1, $item`Mmm-brr! brand mouthwash`),
       outfit: () => ({
-        modifier: "cold resistance, 10 Mysticality Experience Percent -tie",
-        familiar: $familiar`Cooler Yeti`,
+        modifier:
+          "cold resistance, 10 Muscle Experience Percent, +switch Left-Hand Man, +switch Flame-Broiled Soul -tie",
       }),
     },
     {
@@ -341,17 +358,17 @@ const Level: CSQuest = {
       completed: () => !MayamCalendar.available("yam4"),
       do: () => MayamCalendar.submit("eye", "meat", "yam3", "yam4"),
     },
-    ...CastSkills($skills`Advanced Saucecrafting`),
+    ...CastSkills($skills`Advanced Saucecrafting, Prevent Scurvy and Sobriety`),
     {
-      name: "Make & Use Ointment",
-      completed: () => have($effect`Mystically Oiled`),
-      ready: () => have($item`grapefruit`) && have($item`scrumptious reagent`),
+      name: "Make & Use Philter",
+      completed: () => have($effect`Phorcefullness`),
+      ready: () => have($item`lemon`) && have($item`scrumptious reagent`),
       do: (): void => {
-        if (!have($item`ointment of the occult`)) {
-          create(1, $item`ointment of the occult`);
+        if (!have($item`philter of phorce`)) {
+          create(1, $item`philter of phorce`);
         }
-        if (have($item`ointment of the occult`)) {
-          use(1, $item`ointment of the occult`);
+        if (have($item`philter of phorce`)) {
+          use(1, $item`philter of phorce`);
         }
       },
       limit: { tries: 1 },

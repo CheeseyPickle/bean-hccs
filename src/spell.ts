@@ -1,7 +1,7 @@
 import { cliExecute, create, myMeat, use, useSkill } from "kolmafia";
 import { $effect, $effects, $familiar, $item, $skill, CommunityService, get, have } from "libram";
 
-import { buskTasks, potionTask, restore, skillTask, songTask } from "./commons";
+import { beachTask, buskTasks, potionTask, restore, skillTask, songTask } from "./commons";
 import { CSQuest } from "./engine";
 import { ensureItem } from "./lib";
 
@@ -38,6 +38,7 @@ const Spell: CSQuest = {
     ...buffs.map(skillTask),
     songTask($effect`Jackasses' Symphony of Destruction`, $effect`Ode to Booze`),
     restore(buffs),
+    beachTask($effect`We're All Made of Starfish`),
     skillTask($skill`Spirit of Cayenne`),
     potionTask($item`battery (AAA)`),
     potionTask($item`tobiko marble soda`),
