@@ -68,7 +68,7 @@ const Noncombat: CSQuest = {
     skillTask($effect`Smooth Movements`),
     skillTask($effect`Feeling Lonely`),
     skillTask($effect`Hiding From Seekers`),
-    songTask($effect`The Sonata of Sneakiness`, $effect`Fat Leon's Phat Loot Lyric`),
+    songTask($effect`The Sonata of Sneakiness`, $effect`Power Ballad of the Arrowsmith`),
     restore($effects`Smooth Movements, The Sonata of Sneakiness, Hiding From Seekers`),
     potionTask($item`shady shades`),
     // monkeyWishTask($effect`Disquiet Riot`),

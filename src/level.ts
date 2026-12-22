@@ -318,7 +318,7 @@ const Level: CSQuest = {
       ready: () => get("noncombatForcerActive"),
       completed: () => have($effect`Spiced Up`),
       do: $location`The Neverending Party`,
-      choices: { 1324: 2, 1325: 2 },
+      choices: { 1324: 2, 1326: 2 },
       limit: { tries: 1 },
       outfit: () =>
         levelUniform({
