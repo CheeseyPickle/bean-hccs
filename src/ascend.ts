@@ -26,10 +26,10 @@ if (pvpAttacksLeft() > 0) {
 } else {
   ascend({
     path: $path`Community Service`,
-    playerClass: $class`Pastamancer`,
+    playerClass: $class`Seal Clubber`,
     lifestyle: Lifestyle.normal,
     kolGender: KolGender.male,
-    moon: "wallaby",
+    moon: "opossum",
     consumable: $item`astral six-pack`,
     pet: $item`astral belt`,
     permOptions: {
