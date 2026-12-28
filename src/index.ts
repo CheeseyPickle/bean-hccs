@@ -201,9 +201,6 @@ function setup() {
   pullIfPossible(1, $item`Great Wolf's beastly trousers`, 0);
   pullIfPossible(1, $item`Stick-Knife of Loathing`, 0);
   pullIfPossible(1, $item`witch's bra`, 0);
-  // needs to be pulled from clan, so might not be there
-  pullIfPossible(1, $item`meteorite necklace`, 5000);
-  // pull this instead if meteorite necklace isn't there
   pullIfPossible(1, $item`Belt of Loathing`, 0);
 
   // Give a some familiars their shorter-order cook experience
