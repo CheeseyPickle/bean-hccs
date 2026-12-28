@@ -1,7 +1,6 @@
 import {
   availableAmount,
   cliExecute,
-  eat,
   getDwelling,
   handlingChoice,
   myHp,
@@ -309,12 +308,6 @@ const Weapon: CSQuest = {
       do: () => cliExecute("cargo 284"),
     },
     potionTask($item`Yeg's Motel toothbrush`),
-    {
-      name: "Glass of Raw Eggs",
-      ready: () => availableAmount($item`glass of raw eggs`) > 0,
-      completed: () => have($effect`Boxing Day Breakfast`),
-      do: () => eat(1, $item`glass of raw eggs`),
-    },
     potionTask($item`wasabi marble soda`),
   ],
 };
