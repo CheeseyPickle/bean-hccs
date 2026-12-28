@@ -349,7 +349,7 @@ const Level: CSQuest = {
       do: () => use(1, $item`Mmm-brr! brand mouthwash`),
       outfit: () => ({
         modifier:
-          "cold resistance, 10 Muscle Experience Percent, +switch Left-Hand Man, +switch Flame-Broiled Soul -tie",
+          "cold resistance, 5 Muscle Experience Percent, +switch Left-Hand Man, +switch Flame-Broiled Soul -tie",
       }),
     },
     {
