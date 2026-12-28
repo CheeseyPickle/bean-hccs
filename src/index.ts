@@ -15,12 +15,14 @@ import {
   runChoice,
   setAutoAttack,
   use,
+  useFamiliar,
   useSkill,
   visitUrl,
 } from "kolmafia";
 import {
   $coinmaster,
   $effect,
+  $familiar,
   $item,
   $location,
   $monster,
@@ -203,6 +205,10 @@ function setup() {
   pullIfPossible(1, $item`meteorite necklace`, 5000);
   // pull this instead if meteorite necklace isn't there
   pullIfPossible(1, $item`Belt of Loathing`, 0);
+
+  // Give a some familiars their shorter-order cook experience
+  useFamiliar($familiar`Flame-Broiled Soul`);
+  useFamiliar($familiar`Bile-Drowned Soul`);
 
   cliExecute("mcd 11");
   ensureSewerItem(1, $item`saucepan`);
